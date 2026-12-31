@@ -5,6 +5,8 @@ import { currentLanguage } from "../i18n/language.ts";
 import { measured } from "./accuracy.ts";
 import { pasted } from "./analysis.ts";
 import { api, serverUrl } from "./api.ts";
+import { countries } from "./countries.ts";
+import { table } from "./play.ts";
 import { store } from "./store.ts";
 import { visits } from "./visits.ts";
 import { pastMonths } from "./year.ts";
@@ -83,6 +85,8 @@ function clearBrowser(): void {
   measured.set({});
   pasted.set(null);
   pastMonths.set(null);
+  countries.set({});
+  table.set(null);
 }
 
 async function exchange(): Promise<void> {

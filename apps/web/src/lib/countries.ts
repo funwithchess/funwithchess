@@ -43,17 +43,21 @@ export function countryFrom(code: string): Country | null {
 }
 
 /** Countries rarely change. Keeping them here saves ten requests on every visit. */
-const known = keep("chess-for-fun:countries", z.record(z.string(), z.string().nullable()), {});
+export const countries = keep(
+  "chess-for-fun:countries",
+  z.record(z.string(), z.string().nullable()),
+  {},
+);
 
 async function find(username: string): Promise<string | null> {
   const key = username.toLowerCase();
-  const kept = known.get()[key];
+  const kept = countries.get()[key];
   if (kept !== undefined) {
     return kept;
   }
   const code = await inTurn(() => countryOf(username));
-  const recent = Object.entries(known.get()).slice(1 - MAX_KNOWN);
-  known.set({ ...Object.fromEntries<string | null>(recent), [key]: code });
+  const recent = Object.entries(countries.get()).slice(1 - MAX_KNOWN);
+  countries.set({ ...Object.fromEntries<string | null>(recent), [key]: code });
   return code;
 }
 
