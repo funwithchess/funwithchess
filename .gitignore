@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.wrangler/
+.tanstack/
+coverage/
+.env
+.DS_Store
+*.tsbuildinfo
+__pycache__/
+
+# Personal notes, and research already turned into docs
+TODO.md
+to-delete/

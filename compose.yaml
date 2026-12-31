@@ -1,0 +1,44 @@
+name: chess-for-fun
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: chess
+      POSTGRES_PASSWORD: chess
+      POSTGRES_USER: chess
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "chess"]
+      interval: 2s
+      retries: 20
+
+  valkey:
+    image: valkey/valkey:9-alpine
+    command: ["valkey-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:6390:6379"]
+    volumes: [valkey:/data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      retries: 20
+
+  storage:
+    image: rustfs/rustfs:1.1.0
+    environment:
+      RUSTFS_ACCESS_KEY: chess-local
+      RUSTFS_SECRET_KEY: chess-local-secret
+      RUSTFS_VOLUMES: /data
+    ports: ["127.0.0.1:9310:9000", "127.0.0.1:9311:9001"]
+    volumes: [storage:/data]
+
+  # Catches every e-mail. Read them on http://localhost:8030.
+  mail:
+    image: axllent/mailpit:v1.35.1
+    ports: ["127.0.0.1:1030:1025", "127.0.0.1:8030:8025"]
+
+volumes:
+  postgres:
+  storage:
+  valkey:
