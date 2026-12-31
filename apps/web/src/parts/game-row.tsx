@@ -44,9 +44,20 @@ export function GameRow({
   /** Whose games these are, when they are not the person's own. */
   player?: string | undefined;
 }): ReactElement {
-  const { color, moves, opponent, opponentRating, result, startedAt, timeClass, timeControl } =
-    game;
+  const {
+    color,
+    endedAt,
+    moves,
+    opponent,
+    opponentRating,
+    result,
+    startedAt,
+    timeClass,
+    timeControl,
+  } = game;
   const text = t().row;
+  // A daily game lasts weeks, and lists follow the day it ended.
+  const time = timeClass === "daily" ? endedAt : startedAt;
   const target: Pick<LinkProps, "params" | "search" | "to"> = {
     params: { id: shortId(game) },
     ...(opens === "analysis" && player && { search: { player } }),
@@ -76,7 +87,7 @@ export function GameRow({
         </span>
         <Precision game={game} />
         <span>{text.moves(moves)}</span>
-        <time dateTime={new Date(startedAt).toISOString()}>{startName(startedAt, now)}</time>
+        <time dateTime={new Date(time).toISOString()}>{startName(time, now)}</time>
       </span>
       <span className="col-start-3 row-start-1 @3xl:col-start-7">
         {isReviewed && (
