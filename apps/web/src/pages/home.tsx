@@ -141,7 +141,7 @@ function Leaders(): ReactElement | null {
   return (
     <section className="rounded-lg bg-card p-4">
       <h2 className="text-base">{t().ranking.ofTheWeek}</h2>
-      <ol className="my-2 grid gap-0.5">
+      <ol className="my-2 grid grid-cols-[minmax(0,1fr)] gap-0.5">
         {week
           .filter(({ isYou, place }) => isYou || place <= LEADERS)
           .map((row) => (
@@ -218,7 +218,7 @@ function Today({ games, username }: { games: Array<PlayedGame>; username: string
           {text.changePlayer}
         </Button>
       </div>
-      <aside className="grid content-start gap-4">
+      <aside className="grid min-w-0 content-start gap-4">
         <FirstSteps />
         <Leaders />
       </aside>

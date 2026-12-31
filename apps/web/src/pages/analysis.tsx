@@ -38,7 +38,7 @@ function Players({ subject }: { subject: Subject }): ReactElement {
   const accuracy = useAccuracy(subject);
   const order: Array<Color> = subject.color === "w" ? ["b", "w"] : ["w", "b"];
   return (
-    <div className="grid gap-1">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-1">
       {order.map((color) => {
         const { name, rating } = subject.sides[color];
         const value = accuracy?.[color];

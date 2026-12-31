@@ -63,7 +63,7 @@ function Week(): ReactElement {
     );
   }
   return (
-    <section className="grid gap-4">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div aria-label={t().common.show} className="flex gap-2" role="group">
         {SCOPES.map((id) => (
           <button
@@ -83,7 +83,7 @@ function Week(): ReactElement {
         <div>
           <h2>{text.title}</h2>
           <p className="text-muted-foreground">{text.text}</p>
-          <ol className="mt-4 grid gap-1">
+          <ol className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-1">
             {week.data.map((row) => (
               <RankRow key={row.place} row={row} />
             ))}
