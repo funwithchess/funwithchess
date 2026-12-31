@@ -1,0 +1,41 @@
+{
+  "name": "@chess/web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@chess/coach": "workspace:*",
+    "@chess/ui": "workspace:*",
+    "@tanstack/react-query": "5.109.0",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
+    "@trpc/client": "catalog:",
+    "chess.js": "catalog:",
+    "cn": "0.5.2",
+    "date-fns": "4.4.0",
+    "flag-icons": "7.10.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "stockfish": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@chess/api": "workspace:*",
+    "@cloudflare/vite-plugin": "1.72.4",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "6.4.0",
+    "tailwindcss": "4.3.5",
+    "vite": "catalog:",
+    "wrangler": "4.177.0"
+  }
+}
