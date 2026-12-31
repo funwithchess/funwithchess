@@ -219,7 +219,7 @@ function Today({ games, username }: { games: Array<PlayedGame>; username: string
         </Button>
       </div>
       <aside className="grid min-w-0 content-start gap-4">
-        <FirstSteps />
+        <FirstSteps game={next} />
         <Leaders />
       </aside>
     </div>
