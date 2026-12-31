@@ -1,0 +1,29 @@
+{
+  "name": "@chess/ui",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*.tsx",
+    "./motion": "./src/motion/engine.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "@fontsource-variable/schibsted-grotesk": "6.0.2",
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "vite": "catalog:"
+  }
+}

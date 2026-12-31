@@ -1,0 +1,37 @@
+{
+  "name": "@chess/api",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./router": "./src/router.ts"
+  },
+  "scripts": {
+    "dev": "bun run db:migrate && bun --env-file=../../.env --watch src/server.ts & bun --env-file=../../.env --watch src/worker.ts & wait",
+    "start": "bun src/server.ts",
+    "start:worker": "bun src/worker.ts",
+    "build": "bun build src/server.ts src/worker.ts src/migrate.ts --target=bun --packages=external --outdir=dist",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun --env-file=../../.env src/migrate.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@chess/coach": "workspace:*",
+    "@trpc/server": "catalog:",
+    "aws4fetch": "1.0.20",
+    "better-auth": "1.7.32",
+    "drizzle-orm": "0.45.4",
+    "fairmq": "0.1.0-beta.3",
+    "hono": "catalog:",
+    "ioredis": "5.10.1",
+    "nodemailer": "11.4.1",
+    "postgres": "4.4.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@trpc/client": "catalog:",
+    "@types/nodemailer": "8.0.2",
+    "drizzle-kit": "0.31.11"
+  }
+}

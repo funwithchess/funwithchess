@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g data-part="bubble">
+    <path d="M6 10Q6 5 12 5H36Q42 5 42 11V30Q42 36 36 36H20L11 43Q8 45 8 41V35Q6 33 6 30Z" fill="var(--a)"/>
+    <path d="M42 23V30Q42 36 36 36H20L11 43Q8 45 8 41V36L18 32H34Q40 32 42 23Z" fill="var(--b)"/>
+  </g>
+  <g data-part="dot1">
+    <circle cx="15" cy="21" r="3" fill="#fff"/>
+  </g>
+  <g data-part="dot2">
+    <circle cx="24" cy="21" r="3" fill="#fff"/>
+  </g>
+  <g data-part="dot3">
+    <circle cx="33" cy="21" r="3" fill="#fff"/>
+  </g>
+</svg>

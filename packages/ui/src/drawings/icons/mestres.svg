@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g data-part="pawn">
+    <circle cx="24" cy="19" r="7" fill="var(--a)"/>
+    <rect x="16" y="25" width="16" height="4" rx="2" fill="var(--a)"/>
+    <path d="M19 28H29C29 33 31 36 34 38Q35 39 35 41H13Q13 39 14 38C17 36 19 33 19 28Z" fill="var(--a)"/>
+    <rect x="10" y="39" width="28" height="5" rx="2.5" fill="var(--a)"/>
+    <path d="M26 28H29C29 33 31 36 34 38Q35 39 35 41H26Z" fill="var(--b)"/>
+    <path d="M11 42H37Q38 44 35 44H13Q10 44 11 42Z" fill="var(--b)"/>
+  </g>
+  <g data-part="cap">
+    <path d="M13 12H35V20Q24 26 13 20Z" fill="var(--b)"/>
+    <path d="M5 11L22 5Q24 4 26 5L43 11Q45 12 43 13L26 20Q24 21 22 20L5 13Q3 12 5 11Z" fill="var(--a)"/>
+  </g>
+  <g data-part="tassel">
+    <path d="M32 11Q32 9.5 34 10L40 12Q41 12.5 41 14V24H38V15L33 13Q32 12.5 32 11Z" fill="var(--b)"/>
+    <rect x="36.5" y="22" width="6" height="9" rx="2" fill="var(--a)"/>
+  </g>
+</svg>

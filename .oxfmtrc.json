@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "ignorePatterns": [
+    "bun.lock",
+    "**/dist",
+    "**/routeTree.gen.ts",
+    "apps/api/migrations",
+    "docs",
+    "to-delete",
+    "DESIGN.md",
+    "TODO.md",
+    "**/*.svg"
+  ]
+}

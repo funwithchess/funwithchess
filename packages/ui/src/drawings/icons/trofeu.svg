@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g data-part="base">
+    <rect x="21" y="29" width="6" height="11" rx="2" fill="var(--b)"/>
+    <path d="M17 38H31Q34 38 34 41V44H14V41Q14 38 17 38Z" fill="var(--a)"/>
+    <rect x="12" y="41" width="24" height="3" rx="1.5" fill="var(--b)"/>
+  </g>
+  <g data-part="cup">
+    <path d="M13 10H8Q4 10 4 14V19C4 25 9 29 16 29V24C12 24 9 22 9 18V15H14Z" fill="var(--a)"/>
+    <path d="M35 10H40Q44 10 44 14V19C44 25 39 29 32 29V24C36 24 39 22 39 18V15H34Z" fill="var(--b)"/>
+    <path d="M12 5H36V20C36 28 31 34 24 34C17 34 12 28 12 20Z" fill="var(--a)"/>
+    <path d="M29 5H36V20C36 28 31 34 24 34Q21 34 19 32C27 30 29 24 29 17Z" fill="var(--b)"/>
+    <rect x="10" y="4" width="28" height="5" rx="2.5" fill="var(--a)"/>
+  </g>
+  <g data-part="star">
+    <path d="M24 12L27 18L33 19L28.5 23.5L29.5 30L24 27L18.5 30L19.5 23.5L15 19L21 18Z" fill="#fff"/>
+  </g>
+</svg>

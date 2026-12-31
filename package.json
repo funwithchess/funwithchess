@@ -1,0 +1,50 @@
+{
+  "name": "chess-for-fun",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@types/bun": "1.5.0",
+      "@types/react": "19.3.4",
+      "@types/react-dom": "19.3.0",
+      "chess.js": "1.4.0",
+      "hono": "5.0.7",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "@trpc/client": "11.37.2",
+      "@trpc/server": "11.37.2",
+      "stockfish": "19.0.2",
+      "typescript": "7.1.2",
+      "vite": "8.4.6",
+      "vitest": "5.1.2",
+      "zod": "4.6.7"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --filter '@chess/api' --filter '@chess/web' dev",
+    "build": "bun run --filter '*' build",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "vitest run --project coach --project web --project mcp",
+    "test:api": "bun --bun vitest run --project api",
+    "lint": "oxlint --deny-warnings && bun tools/check-comments.ts",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "check": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "infra": "docker compose up -d --wait"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.4.0",
+    "@types/bun": "catalog:",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "tsrs": "7.1.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "packageManager": "bun@1.5.0"
+}
