@@ -155,7 +155,7 @@ export function LessonPlayer({
   const chance = isAtStart ? moment.winBefore : (triedChance ?? moment.winBefore);
 
   return (
-    <div className="grid min-h-dvh grid-rows-[auto_1fr] lg:h-dvh lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-1">
+    <main className="grid min-h-dvh grid-rows-[auto_1fr] lg:h-dvh lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-1">
       <div className="grid place-items-center p-3 lg:p-6">
         <BoardFrame
           className="max-w-[min(100%,calc(100dvh-280px))] min-w-78 lg:max-w-[calc(100dvh-44px)]"
@@ -245,7 +245,7 @@ export function LessonPlayer({
           </div>
         )}
       </aside>
-    </div>
+    </main>
   );
 }
 
