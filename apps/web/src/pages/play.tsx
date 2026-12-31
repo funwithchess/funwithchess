@@ -23,7 +23,7 @@ import { PageState } from "../parts/page-state.tsx";
 const THINKS_FOR = 700;
 
 const OPTION =
-  "flex cursor-pointer items-center gap-3 max-sm:gap-2 rounded-md border-2 border-transparent bg-card p-3 font-semibold hover:border-border has-checked:border-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3";
+  "flex cursor-pointer items-center gap-3 max-sm:gap-2 rounded-md border-2 border-transparent bg-card p-3 max-sm:px-1.5 font-semibold hover:border-border has-checked:border-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-3";
 
 const COLORS: Array<Color> = ["w", "b"];
 

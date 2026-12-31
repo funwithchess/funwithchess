@@ -104,7 +104,7 @@ function Form({ api, onClose }: { api: Api; onClose: () => void }): ReactElement
           <legend className="sr-only">{text.subject}</legend>
           {KINDS.map(({ icon, id }) => (
             <label
-              className="grid cursor-pointer justify-items-center gap-1 rounded-md border-2 border-border p-3 font-semibold hover:border-muted-foreground has-checked:border-foreground has-checked:bg-secondary has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
+              className="grid cursor-pointer content-start justify-items-center gap-1 rounded-md border-2 border-border px-1 py-3 text-center font-semibold hover:border-muted-foreground has-checked:border-foreground has-checked:bg-secondary has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
               key={id}
             >
               <input

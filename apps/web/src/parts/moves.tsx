@@ -53,7 +53,7 @@ export function MoveList({
             return ply ? (
               <button
                 aria-current={at === index + 1 ? "step" : undefined}
-                className="flex min-h-9 cursor-pointer items-center justify-between gap-2 rounded-sm px-2 font-semibold hover:bg-secondary aria-[current=step]:bg-foreground aria-[current=step]:text-background"
+                className="flex min-h-11 lg:min-h-9 cursor-pointer items-center justify-between gap-2 rounded-sm px-2 font-semibold hover:bg-secondary aria-[current=step]:bg-foreground aria-[current=step]:text-background"
                 key={ply.color}
                 onClick={() => {
                   onGo(index + 1);
@@ -92,12 +92,12 @@ export function BestLines({
   return (
     <ul
       aria-label={t().analysis.bestLines}
-      className="grid min-h-27 grid-cols-[minmax(0,1fr)] content-start"
+      className="grid min-h-33 lg:min-h-27 grid-cols-[minmax(0,1fr)] content-start"
     >
       {position?.lines.map(({ san, score, uci }) => (
         <li key={uci}>
           <button
-            className="flex min-h-9 w-full cursor-pointer items-center gap-2 overflow-hidden rounded-sm px-2 text-left hover:bg-secondary"
+            className="flex min-h-11 lg:min-h-9 w-full cursor-pointer items-center gap-2 overflow-hidden rounded-sm px-2 text-left hover:bg-secondary"
             onClick={() => {
               onTry(uci);
             }}

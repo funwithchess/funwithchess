@@ -358,7 +358,7 @@ export const text = {
     newText: "Ela volta amanhã para você lembrar.",
     newTitle: "Guarde sua lição",
     or: "ou",
-    resendIn: (seconds: number) => `Reenviar em ${seconds} s`,
+    resendIn: (seconds: number) => `Reenviar em ${seconds}\u00A0s`,
     sending: "Enviando",
     text: "Suas lições em qualquer aparelho.",
     title: "Entrar",
