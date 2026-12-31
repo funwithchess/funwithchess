@@ -62,7 +62,15 @@ export function LanguageMenu({ label, language, ...target }: LanguageMenuProps):
     };
   }, []);
   return (
-    <details className="group relative" ref={menu}>
+    <details
+      className="group relative"
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (relatedTarget && !currentTarget.contains(relatedTarget)) {
+          currentTarget.open = false;
+        }
+      }}
+      ref={menu}
+    >
       <summary
         aria-label={`${label}: ${SITE[language].name}`}
         className="flex h-11 cursor-pointer list-none items-center gap-1.5 rounded-md px-1.5 hover:bg-secondary sm:px-2 [&::-webkit-details-marker]:hidden"
