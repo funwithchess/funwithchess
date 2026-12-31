@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@source "./";
+
+/* `dark:` is only for what a token cannot say, such as a black piece that needs a light tile. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Values come from DESIGN.md: light first, then dark. Grey is the frame, colour is the message. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f3f4f6, #17181c);
+  --foreground: light-dark(#17181c, #eceef1);
+  --card: light-dark(#fff, #22242a);
+  --muted-foreground: light-dark(#5e626c, #a6abb6);
+  --secondary: light-dark(#e8eaee, #2d3037);
+  --border: light-dark(#dcdfe4, #3b3f48);
+  --ink: #17181c;
+  --rail: light-dark(#17181c, #0e0f12);
+  --rail-foreground: #dcdfe4;
+  --primary: #f2a71b;
+  --primary-hover: #ffb52e;
+  --primary-edge: light-dark(#d98f0c, #b0730a);
+  --primary-foreground: var(--ink);
+  --success: #1b7a43;
+  --success-edge: light-dark(#176238, #11502c);
+  --success-foreground: #fff;
+  --success-soft: light-dark(#d8f0e2, #183626);
+  --success-text: light-dark(#176238, #7fd6a3);
+  --near: light-dark(#7a3310, #f5bd97);
+  --near-soft: light-dark(#fbe6d8, #40291b);
+  --destructive: light-dark(#c9342b, #ff8a80);
+  --track: light-dark(#5e626c, #767c89);
+  --drawing-a: #8b909b;
+  --drawing-b: light-dark(#5e626c, #6b707c);
+  --scene-ink: light-dark(#17181c, #717785);
+  --scene-ink-soft: light-dark(#33363f, #8b909b);
+  --scene-shade: light-dark(#5e626c, #767c89);
+  --board-light: light-dark(#e6e8ec, #c9cdd5);
+  --board-dark: light-dark(#8e97a5, #7a8392);
+  --board-last: light-dark(#e6cd93, #d9bd7c);
+  --board-held: #ffc53d;
+  --board-good: light-dark(#7fc79b, #72b98e);
+  --board-near: light-dark(#f0b48c, #e3a57b);
+  --board-risk: light-dark(#f3c6c2, #e8b3ae);
+  --mark-great: #2f7fd1;
+  --mark-best: #1b7a43;
+  --mark-inaccuracy: #f2be1f;
+  --mark-mistake: #d9661f;
+  --mark-blunder: #c9342b;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-near: var(--near);
+  --color-near-soft: var(--near-soft);
+  --color-destructive: var(--destructive);
+  --color-mark-great: var(--mark-great);
+  --color-mark-best: var(--mark-best);
+  --color-mark-inaccuracy: var(--mark-inaccuracy);
+  --color-mark-mistake: var(--mark-mistake);
+  --color-mark-blunder: var(--mark-blunder);
+  --color-track: var(--track);
+  --color-board-light: var(--board-light);
+  --color-board-dark: var(--board-dark);
+  --color-board-last: var(--board-last);
+  --color-board-held: var(--board-held);
+  --color-board-good: var(--board-good);
+  --color-board-near: var(--board-near);
+  --color-board-risk: var(--board-risk);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-rise: rise 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-dot: dot 0.26s cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-nod: nod 1.6s ease-in-out infinite;
+  --animate-mark: dot 0.4s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  --animate-slide: slide 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+
+  @keyframes dot {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @keyframes nod {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+    70% {
+      transform: scale(1.12, 0.88);
+    }
+    82% {
+      transform: translateY(-12%) scale(0.94, 1.08);
+    }
+    92% {
+      transform: scale(1.06, 0.94);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes slide {
+    from {
+      translate: var(--from);
+    }
+  }
+}
+
+/* Buttons are objects: they have an edge and sink when pressed. */
+@utility thick {
+  margin-bottom: 4px;
+  box-shadow: 0 4px 0 var(--edge);
+
+  &:active:not(:disabled) {
+    translate: 0 4px;
+    box-shadow: 0 0 0 var(--edge);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply text-[22px]/7 font-bold text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Where the browser can, the piece moves as the board scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .animate-slide {
+      animation-duration: auto;
+      animation-range: entry 90% cover 55%;
+      animation-timeline: view();
+    }
+  }
+
+  .drawing {
+    --a: var(--drawing-a);
+    --b: var(--drawing-b);
+    display: block;
+    flex: none;
+
+    & > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  }
+
+  .drawing-active,
+  [aria-current="page"] .drawing {
+    --a: var(--primary);
+    --b: var(--primary-edge);
+  }
+
+  .drawing-success {
+    --a: #36b56c;
+    --b: #188544;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
