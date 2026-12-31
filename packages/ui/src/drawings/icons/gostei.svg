@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g data-part="heart">
+    <path d="M24 12C15 0 3 7 4.5 18C5.5 27 16 37 22 42Q24 44 26 42C32 37 42.5 27 43.5 18C45 7 33 0 24 12Z" fill="var(--a)"/>
+    <path d="M41 10C49 23 32 38 26 42Q24 44 22 42L18 38C32 29 39 20 41 10Z" fill="var(--b)"/>
+  </g>
+  <g data-part="shine">
+    <path d="M11 18Q8 18 10 13Q12 9 16 10Q18 10 18 12Q18 14 16 14Q13 13 13 16Q13 18 11 18Z" fill="#fff"/>
+  </g>
+</svg>

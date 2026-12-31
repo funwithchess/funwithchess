@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g data-part="flag">
+    <rect x="22.5" y="4" width="3" height="14" rx="1.5" fill="var(--b)"/>
+    <path d="M25.5 4H35Q37 4 35.5 6L33 9L35.5 11Q37 13 34.5 13H25.5Z" fill="var(--a)"/>
+  </g>
+  <g data-part="tower">
+    <path d="M10 16Q10 14 12 14H15V19H20V14H28V19H33V14H36Q38 14 38 16V23Q38 25 35 26L38 40H39Q41 40 41 42V44H7V42Q7 40 9 40H10L13 26Q10 25 10 23Z" fill="var(--a)"/>
+    <path d="M29 25H35L38 40H39Q41 40 41 42V44H7V41H29Z" fill="var(--b)"/>
+    <path d="M17 44V30A7 7 0 0 1 31 30V44Z" fill="var(--b)"/>
+  </g>
+  <g data-part="pawn">
+    <circle cx="24" cy="30" r="3.6" fill="#fff"/>
+    <path d="M20.5 34H27.5V36H26.2L28.6 42V44H19.4V42L21.8 36H20.5Z" fill="#fff"/>
+  </g>
+</svg>
