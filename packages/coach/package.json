@@ -1,0 +1,21 @@
+{
+  "name": "@chess/coach",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./name": "./src/name.ts",
+    "./process": "./src/engine/process.ts",
+    "./worker": "./src/engine/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "chess.js": "catalog:",
+    "stockfish": "catalog:",
+    "zod": "catalog:"
+  }
+}
