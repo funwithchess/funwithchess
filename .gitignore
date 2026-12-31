@@ -3,7 +3,11 @@ dist/
 .wrangler/
 .tanstack/
 coverage/
-.env
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.key
 .DS_Store
 *.tsbuildinfo
 __pycache__/
